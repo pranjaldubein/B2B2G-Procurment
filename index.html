@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B2B2G Procurement — Product Case Study</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1D9E75;
+    --green-light: #E1F5EE;
+    --green-mid: #5DCAA5;
+    --green-dark: #0F6E56;
+    --red: #E24B4A;
+    --red-light: #FCEBEB;
+    --text: #1a1a1a;
+    --text-muted: #6b6b6b;
+    --text-faint: #9a9a9a;
+    --border: #e8e8e4;
+    --bg: #faf9f7;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 80px 40px 120px;
+  }
+
+  /* Header */
+  .header {
+    border-left: 3px solid var(--green);
+    padding: 24px 28px;
+    margin-bottom: 56px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards;
+  }
+
+  .header-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--green-dark);
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+
+  .header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 42px;
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .header-sub {
+    font-size: 15px;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+
+  /* Meta row */
+  .meta {
+    display: flex;
+    gap: 0;
+    margin-bottom: 56px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    opacity: 0;
+    animation: fadeUp 0.6s ease 0.1s forwards;
+  }
+
+  .meta-item {
+    flex: 1;
+    padding: 18px 0;
+    border-right: 1px solid var(--border);
+  }
+
+  .meta-item:last-child { border-right: none; }
+
+  .meta-item label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+
+  .meta-item span {
+    font-size: 13px;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* Sections */
+  .section {
+    margin-bottom: 56px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards;
+  }
+
+  .section:nth-child(3) { animation-delay: 0.15s; }
+  .section:nth-child(4) { animation-delay: 0.2s; }
+  .section:nth-child(5) { animation-delay: 0.25s; }
+  .section:nth-child(6) { animation-delay: 0.3s; }
+  .section:nth-child(7) { animation-delay: 0.35s; }
+  .section:nth-child(8) { animation-delay: 0.4s; }
+  .section:nth-child(9) { animation-delay: 0.45s; }
+
+  .section-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--green);
+    font-weight: 500;
+    margin-bottom: 14px;
+  }
+
+  .section h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    font-weight: 400;
+    margin-bottom: 16px;
+    line-height: 1.25;
+  }
+
+  .section p {
+    font-size: 15px;
+    color: #333;
+    margin-bottom: 14px;
+    line-height: 1.75;
+  }
+
+  /* Hypothesis boxes */
+  .hyp-box {
+    border-radius: 2px;
+    padding: 20px 24px;
+    margin: 20px 0;
+  }
+
+  .hyp-box.invalid {
+    border-left: 3px solid var(--red);
+    background: var(--red-light);
+  }
+
+  .hyp-box.valid {
+    border-left: 3px solid var(--green);
+    background: var(--green-light);
+  }
+
+  .hyp-label {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+
+  .hyp-box.invalid .hyp-label { color: var(--red); }
+  .hyp-box.valid .hyp-label { color: var(--green-dark); }
+
+  .hyp-box p {
+    font-size: 14px;
+    margin: 0;
+    line-height: 1.65;
+  }
+
+  /* Interview grid */
+  .interview-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 20px 0;
+  }
+
+  .int-card {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 18px 16px;
+    background: var(--white);
+  }
+
+  .int-count {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    color: var(--green);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .int-role {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  /* Insight list */
+  .insight-list {
+    list-style: none;
+    margin: 16px 0;
+  }
+
+  .insight-list li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    line-height: 1.65;
+    color: #333;
+  }
+
+  .insight-list li:last-child { border-bottom: none; }
+
+  .insight-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    flex-shrink: 0;
+    margin-top: 8px;
+  }
+
+  /* Decision boxes */
+  .decision-box {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px 24px;
+    margin: 14px 0;
+    background: var(--white);
+  }
+
+  .decision-label {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+
+  .decision-box p {
+    font-size: 14px;
+    margin: 0;
+    line-height: 1.65;
+  }
+
+  /* Platform arc */
+  .arc {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+  }
+
+  .arc-step {
+    font-size: 13px;
+    padding: 8px 16px;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    color: var(--text);
+    background: var(--white);
+  }
+
+  .arc-step.result {
+    background: var(--green-light);
+    border-color: var(--green-mid);
+    color: var(--green-dark);
+    font-weight: 500;
+  }
+
+  .arc-sep {
+    color: var(--text-faint);
+    font-size: 18px;
+    font-weight: 300;
+  }
+
+  /* Outcomes */
+  .outcome-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 20px 0;
+  }
+
+  .outcome-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 18px 16px;
+  }
+
+  .outcome-metric {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--text);
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+
+  .outcome-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  /* Divider */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 48px 0;
+  }
+
+  /* Tags */
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .tag {
+    font-size: 12px;
+    padding: 5px 14px;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    color: var(--text-muted);
+    background: var(--white);
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: 80px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    opacity: 0;
+    animation: fadeUp 0.6s ease 0.5s forwards;
+  }
+
+  .footer-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 20px;
+  }
+
+  .footer-links a {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--green); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    .page { padding: 48px 24px 80px; }
+    .header h1 { font-size: 30px; }
+    .interview-grid { grid-template-columns: repeat(2, 1fr); }
+    .outcome-grid { grid-template-columns: repeat(2, 1fr); }
+    .meta { flex-wrap: wrap; }
+    .meta-item { flex: 1 1 45%; border-right: none; border-bottom: 1px solid var(--border); }
+    .meta-item:last-child { border-bottom: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="header-eyebrow">Product case study</div>
+    <h1>B2B2G Procurement</h1>
+    <div class="header-sub">From sustainability hypothesis to vertical procurement SaaS</div>
+  </div>
+
+  <div class="meta">
+    <div class="meta-item">
+      <label>Role</label>
+      <span>Product Manager</span>
+    </div>
+    <div class="meta-item">
+      <label>Company</label>
+      <span>Fabric Group</span>
+    </div>
+    <div class="meta-item">
+      <label>Stage</label>
+      <span>Zero to one, now in build</span>
+    </div>
+    <div class="meta-item">
+      <label>Market</label>
+      <span>B2B2G procurement, AU</span>
+    </div>
+    <div class="meta-item">
+      <label>TAM</label>
+      <span>$50M</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-eyebrow">Starting point</div>
+    <h2>The hypothesis we walked in with</h2>
+    <p>The brief pointed at sustainability. The assumption was that the furniture industry needed Digital Product Passports to track environmental compliance, and that building this capability would unlock enterprise procurement demand.</p>
+    <div class="hyp-box invalid">
+      <div class="hyp-label">Hypothesis — invalidated</div>
+      <p>Procurement teams in government and commercial facilities management need sustainability tracking. DPP is the mechanism. Build the compliance layer and the market follows.</p>
+    </div>
+    <p>Before committing to a roadmap, I pushed for structured discovery. The hypothesis had business intuition behind it but no user signal.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-eyebrow">Discovery</div>
+    <h2>24 interviews across the full supply chain</h2>
+    <p>I mapped the full stakeholder system: manufacturers and suppliers, procurement managers, specifiers and architects, and government agency buyers. The goal was to find where the actual friction lived, not confirm what we already assumed.</p>
+
+    <div class="interview-grid">
+      <div class="int-card">
+        <div class="int-count">15</div>
+        <div class="int-role">Manufacturers and suppliers</div>
+      </div>
+      <div class="int-card">
+        <div class="int-count">4</div>
+        <div class="int-role">Procurement managers</div>
+      </div>
+      <div class="int-card">
+        <div class="int-count">3</div>
+        <div class="int-role">Specifiers and architects</div>
+      </div>
+      <div class="int-card">
+        <div class="int-count">2</div>
+        <div class="int-role">Government agency buyers</div>
+      </div>
+    </div>
+
+    <p>The interviews revealed a completely different problem.</p>
+
+    <ul class="insight-list">
+      <li><span class="insight-dot"></span>Manufacturers had no reliable channel to reach procurement decision-makers. Discovery was fragmented and relationship-dependent.</li>
+      <li><span class="insight-dot"></span>Procurers were burdened by compliance requirements but had poor tooling to manage them. Decisions were slow and heavily manual.</li>
+      <li><span class="insight-dot"></span>Specifiers and architects were influencing procurement decisions upstream but were invisible to the platform — no structured way to include them or track their recommendations.</li>
+      <li><span class="insight-dot"></span>Government buyers were operating under strict compliance obligations with no product designed for their actual workflow.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-eyebrow">Insight</div>
+    <h2>The real problem: decisions happen before procurement starts</h2>
+    <p>The core realisation was not just that the workflows were fragmented. It was that the decisions that matter — which suppliers to engage, which products to consider, which compliance risks to manage — are all made upstream of any purchase order. By the time formal procurement begins, the shape of the outcome is already set.</p>
+    <div class="hyp-box valid">
+      <div class="hyp-label">Reframed insight</div>
+      <p>The market does not need a sustainability tracking layer on top of existing workflows. It needs a vertical SaaS that handles the full procurement journey: manufacturer discovery, compliance burden reduction, and decision support that includes specifiers and architects before a single piece of furniture is procured.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-eyebrow">Key decision</div>
+    <h2>Redirecting DPP to policy, not product</h2>
+    <div class="decision-box">
+      <div class="decision-label">The call</div>
+      <p>I recommended removing DPP from the product roadmap and redirecting it to the Australian Furniture Association as a formal policy initiative. The argument: no regulatory mandate existed, and any standard built into a startup product would be orphaned the moment government moved to own it. Leadership accepted the recommendation and the pivot was made.</p>
+    </div>
+    <div class="decision-box">
+      <div class="decision-label">The trade-off</div>
+      <p>Removing DPP meant walking away from a feature the business had emotional investment in. The counter-argument was clear: keeping it on the roadmap would consume engineering capacity on a bet with no near-term user demand, while distracting from the core value the interviews had surfaced.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-eyebrow">Product direction</div>
+    <h2>What we built toward</h2>
+    <p>A single platform consolidating manufacturer discovery, compliance workflow management, and multi-stakeholder decision support — designed specifically for government and commercial procurement teams.</p>
+    <div class="arc">
+      <span class="arc-step">Manufacturer discovery</span>
+      <span class="arc-sep">+</span>
+      <span class="arc-step">Compliance automation</span>
+      <span class="arc-sep">+</span>
+      <span class="arc-step">Specifier integration</span>
+      <span class="arc-sep">=</span>
+      <span class="arc-step result">Vertical procurement SaaS</span>
+    </div>
+    <p>Moat identified as supplier-network effects: the more manufacturers onboard, the more valuable the platform is to procurers, and vice versa. Not replicable by a generic procurement tool.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-eyebrow">Outcomes</div>
+    <h2>Where it stands</h2>
+    <div class="outcome-grid">
+      <div class="outcome-card">
+        <div class="outcome-metric">Approved</div>
+        <div class="outcome-label">Go/no-go greenlit by leadership</div>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-metric">In build</div>
+        <div class="outcome-label">Platform in active development</div>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-metric">$500K</div>
+        <div class="outcome-label">Projected ARR, Year 1</div>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-metric">$50M</div>
+        <div class="outcome-label">Serviceable TAM; $1B AU procurement market</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="footer">
+    <div class="footer-name">Pranjal Dube</div>
+    <div class="footer-links">
+      <a href="mailto:pranjal.dube.au@gmail.com">pranjal.dube.au@gmail.com</a>
+      <a href="https://linkedin.com/in/pranjaldube">linkedin.com/in/pranjaldube</a>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
